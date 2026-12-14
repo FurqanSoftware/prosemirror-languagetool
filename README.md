@@ -98,6 +98,19 @@ The plugin applies CSS classes to decorated text:
 
 The default stylesheet renders these as colored wavy underlines. You can override the styles to customize the appearance.
 
+The suggestion popup's colors can be set through CSS custom properties, for example to match a dark theme:
+
+| Property | Default |
+|---|---|
+| `--lt-popup-background` | `white` |
+| `--lt-popup-color` | `#333` |
+| `--lt-popup-border-color` | `#ccc` |
+| `--lt-popup-shadow-color` | `rgba(0, 0, 0, 0.15)` |
+| `--lt-suggestion-background` | `#f0f0f0` |
+| `--lt-suggestion-color` | `#333` |
+| `--lt-suggestion-border-color` | `#ddd` |
+| `--lt-suggestion-hover-background` | `#e0e0f0` |
+
 ## Behavior
 
 - Linting is debounced by 1 second after the last edit.

@@ -9,18 +9,18 @@
 .ProseMirror-lt-popup {
     position: absolute;
     z-index: 20;
-    background: white;
-    border: 1px solid #ccc;
+    background: var(--lt-popup-background, white);
+    color: var(--lt-popup-color, #333);
+    border: 1px solid var(--lt-popup-border-color, #ccc);
     border-radius: 4px;
     padding: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 8px var(--lt-popup-shadow-color, rgba(0, 0, 0, 0.15));
     max-width: 300px;
     font-size: 14px;
 }
 
 .ProseMirror-lt-popup-message {
     margin-bottom: 6px;
-    color: #333;
 }
 
 .ProseMirror-lt-popup-suggestions {
@@ -31,13 +31,14 @@
 
 .ProseMirror-lt-popup-suggestion {
     padding: 2px 8px;
-    background: #f0f0f0;
-    border: 1px solid #ddd;
+    background: var(--lt-suggestion-background, #f0f0f0);
+    color: var(--lt-suggestion-color, #333);
+    border: 1px solid var(--lt-suggestion-border-color, #ddd);
     border-radius: 3px;
     cursor: pointer;
     font-size: 13px;
 }
 
 .ProseMirror-lt-popup-suggestion:hover {
-    background: #e0e0f0;
+    background: var(--lt-suggestion-hover-background, #e0e0f0);
 }
