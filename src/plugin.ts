@@ -12,7 +12,6 @@ interface ActiveMatch {
 }
 
 interface PluginState {
-  lint: ((chunks: Chunk[]) => void) | null;
   decorationSet: DecorationSet;
   activeMatch: ActiveMatch | null;
 }
@@ -32,15 +31,13 @@ export const grammarPlugin = (options: PluginOptions) =>
     state: {
       init(): PluginState {
         return {
-          lint: null,
           decorationSet: DecorationSet.empty,
           activeMatch: null,
         };
       },
       apply(tr, value, oldState, newState) {
         const { doc } = newState;
-        if (tr.docChanged && value.lint) {
-          value.lint(extractChunks(doc));
+        if (tr.docChanged) {
           value = {
             ...value,
             decorationSet: value.decorationSet.map(tr.mapping, doc),
@@ -49,9 +46,6 @@ export const grammarPlugin = (options: PluginOptions) =>
         }
         const meta = tr.getMeta(pluginKey);
         if (meta) {
-          if (meta.lint) {
-            value = { ...value, lint: meta.lint };
-          }
           if (meta.decorations) {
             value = {
               ...value,
@@ -137,19 +131,15 @@ export const grammarPlugin = (options: PluginOptions) =>
         view.dom.addEventListener("keydown", onKeydown);
       }
 
-      if (!pluginKey.getState(view.state).lint) {
-        const lint = debounce(makeLinter(view, options), 1000);
-        view.dispatch(
-          view.state.tr.setMeta(pluginKey, {
-            lint,
-          }),
-        );
-        if (view.state.doc.textContent.trim() != "")
-          lint(extractChunks(view.state.doc));
-      }
+      const lint = debounce(makeLinter(view, options), 1000);
+      if (view.state.doc.textContent.trim() != "")
+        lint(extractChunks(view.state.doc));
 
       return {
-        update(view) {
+        update(view, prevState) {
+          if (!view.state.doc.eq(prevState.doc))
+            lint(extractChunks(view.state.doc));
+
           if (!options.actionPopup) return;
 
           const state = pluginKey.getState(view.state);
